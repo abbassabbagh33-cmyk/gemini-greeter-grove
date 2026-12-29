@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { Character } from "@/components/home/Character";
+import { GREETINGS } from "@/components/home/greetings";
 import { SearchBar } from "@/components/home/SearchBar";
 import { SlantedNav } from "@/components/home/SlantedNav";
 import { SpeechBubble } from "@/components/home/SpeechBubble";
@@ -28,12 +30,20 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [greeting, setGreeting] = useState<string>(GREETINGS[0]);
+
+  // Picked after the page loads so every visit can show a different line.
+  useEffect(() => {
+    const pick = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+    if (pick) setGreeting(pick);
+  }, []);
+
   return (
     <main className="page-in relative h-dvh min-h-[36rem] overflow-hidden bg-canvas">
       <h1 className="sr-only">Empty Canvas</h1>
 
       <div className="absolute bottom-0 left-6 flex flex-col gap-12 md:left-10">
-        <SpeechBubble text="What do you need help with today Gemini?" />
+        <SpeechBubble text={greeting} />
         <Character />
       </div>
 

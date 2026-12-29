@@ -75,6 +75,11 @@
   --color-canvas: var(--canvas);
   --color-band: var(--band);
   --color-band-foreground: var(--band-foreground);
+  --color-mesh-blue: var(--mesh-blue);
+  --color-mesh-cyan: var(--mesh-cyan);
+  --color-mesh-indigo: var(--mesh-indigo);
+  --color-mesh-violet: var(--mesh-violet);
+  --color-mesh-magenta: var(--mesh-magenta);
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: 0 12px 32px -14px color-mix(in oklab, var(--primary) 35%, transparent);
 }
@@ -103,6 +108,25 @@
   --canvas: oklch(0.975 0.012 250);
   --band: oklch(0.6 0.17 255);
   --band-foreground: oklch(0.99 0.003 250);
+  --mesh-blue: oklch(0.62 0.22 258);
+  --mesh-cyan: oklch(0.82 0.13 205);
+  --mesh-indigo: oklch(0.5 0.22 275);
+  --mesh-violet: oklch(0.58 0.24 298);
+  --mesh-magenta: oklch(0.74 0.17 335);
+  --gradient-gemini: linear-gradient(
+    120deg,
+    var(--mesh-blue),
+    var(--mesh-indigo),
+    var(--mesh-violet),
+    var(--mesh-cyan)
+  );
+  --gradient-gemini-band: linear-gradient(
+    90deg,
+    var(--mesh-blue) 20%,
+    var(--mesh-indigo) 40%,
+    var(--mesh-violet) 60%,
+    var(--mesh-cyan) 82%
+  );
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -142,6 +166,25 @@
   --canvas: oklch(0.17 0.04 264);
   --band: oklch(0.6 0.17 255);
   --band-foreground: oklch(0.99 0.003 250);
+  --mesh-blue: oklch(0.62 0.22 258);
+  --mesh-cyan: oklch(0.82 0.13 205);
+  --mesh-indigo: oklch(0.5 0.22 275);
+  --mesh-violet: oklch(0.58 0.24 298);
+  --mesh-magenta: oklch(0.74 0.17 335);
+  --gradient-gemini: linear-gradient(
+    120deg,
+    var(--mesh-blue),
+    var(--mesh-indigo),
+    var(--mesh-violet),
+    var(--mesh-cyan)
+  );
+  --gradient-gemini-band: linear-gradient(
+    90deg,
+    var(--mesh-blue) 20%,
+    var(--mesh-indigo) 40%,
+    var(--mesh-violet) 60%,
+    var(--mesh-cyan) 82%
+  );
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -180,12 +223,57 @@
   }
 }
 
+@utility bg-gemini {
+  background-image: var(--gradient-gemini);
+}
+
+@utility bg-gemini-band {
+  background-image: var(--gradient-gemini-band);
+}
+
+@keyframes mesh-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(70px, 90px) scale(1.25); }
+}
+
+@keyframes mesh-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-80px, -70px) scale(0.85); }
+}
+
+@keyframes mesh-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(0.9); }
+  33% { transform: translate(60px, -110px) scale(1.2); }
+  66% { transform: translate(-50px, -40px) scale(1); }
+}
+
+@utility mesh-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mesh-drift-a 11s ease-in-out infinite;
+}
+
+@utility mesh-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mesh-drift-b 14s ease-in-out infinite;
+}
+
+@utility mesh-c {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mesh-drift-c 17s ease-in-out infinite;
+}
+
 @utility page-in {
   animation: page-in 0.28s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-in {
+  .page-in,
+  .mesh-a,
+  .mesh-b,
+  .mesh-c {
     animation: none;
   }
 }

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { Character } from "@/components/home/Character";
-import { GREETINGS } from "@/components/home/greetings";
+import { greetingPeriod, pickGreeting, type GreetingPeriod } from "@/components/home/greetings";
 import { SearchBar } from "@/components/home/SearchBar";
 import { SlantedNav } from "@/components/home/SlantedNav";
 import { SpeechBubble } from "@/components/home/SpeechBubble";
@@ -30,24 +30,38 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [greeting, setGreeting] = useState<string>(GREETINGS[0]);
+  const [greeting, setGreeting] = useState<string | null>(null);
 
-  // Picked after the page loads so every visit can show a different line.
+  // Reads the visitor's own clock once the page is open, then keeps watching it so the
+  // greeting changes when morning turns to afternoon or afternoon to evening.
   useEffect(() => {
-    const pick = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
-    if (pick) setGreeting(pick);
+    let shown: GreetingPeriod | null = null;
+    const update = () => {
+      const period = greetingPeriod(new Date().getHours());
+      if (period === shown) return;
+      shown = period;
+      setGreeting(pickGreeting(period));
+    };
+    update();
+    const timer = window.setInterval(update, 30_000);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <main className="page-in relative h-dvh min-h-[36rem] overflow-hidden bg-canvas">
+    <main className="page-in relative h-dvh min-h-[40rem] overflow-hidden bg-canvas">
       <h1 className="sr-only">Empty Canvas</h1>
 
-      <div className="absolute bottom-0 left-6 flex flex-col gap-12 md:left-10">
-        <SpeechBubble text={greeting} />
+      <div className="absolute bottom-0 left-6 md:left-10">
         <Character />
       </div>
 
-      <div className="absolute top-1/2 left-[19rem] w-[min(26rem,calc(100vw-21rem))] -translate-y-1/2 md:left-[23rem] md:w-[min(28rem,calc(100vw-26rem))]">
+      <div className="absolute top-1/2 left-1/2 w-[min(32rem,58vw)] -translate-x-1/2 -translate-y-8">
+        <div
+          aria-live="polite"
+          className={`absolute bottom-full left-1/2 mb-12 w-[min(36rem,76vw)] -translate-x-1/2 transition-opacity duration-500 ${greeting ? "opacity-100" : "opacity-0"}`}
+        >
+          <SpeechBubble text={greeting ?? ""} />
+        </div>
         <SearchBar />
       </div>
 

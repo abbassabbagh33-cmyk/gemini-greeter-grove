@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { z } from "zod";
 
+import { getChat, saveChat } from "@/lib/chat-store";
 import { sendChat } from "@/lib/chat.functions";
 
 type Message = { role: "user" | "model"; text: string };
 
 export const Route = createFileRoute("/chat")({
-  validateSearch: z.object({ q: z.string().optional() }),
+  validateSearch: z.object({ q: z.string().optional(), id: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "Chat — Empty Canvas" },
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/chat")({
 });
 
 function ChatPage() {
-  const { q } = Route.useSearch();
+  const { q, id } = Route.useSearch();
   const navigate = Route.useNavigate();
   const send = useServerFn(sendChat);
 
@@ -36,6 +37,7 @@ function ChatPage() {
   const [problem, setProblem] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
+  const chatRef = useRef<{ id: string; createdAt: number } | null>(null);
 
   const ask = useMutation({
     mutationFn: (history: Message[]) => send({ data: { messages: history } }),
@@ -52,6 +54,11 @@ function ChatPage() {
   const submit = (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || ask.isPending) return;
+    if (!chatRef.current) {
+      const newId = crypto.randomUUID();
+      chatRef.current = { id: newId, createdAt: Date.now() };
+      void navigate({ to: ".", search: { id: newId }, replace: true });
+    }
     const history: Message[] = [...messages, { role: "user", text: trimmed }];
     setMessages(history);
     setDraft("");
@@ -64,9 +71,25 @@ function ChatPage() {
     if (startedRef.current || !q) return;
     startedRef.current = true;
     submit(q);
-    void navigate({ to: ".", search: {}, replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
+
+  // Opening a chat from History brings back its name and messages.
+  useEffect(() => {
+    if (!id || chatRef.current?.id === id) return;
+    const saved = getChat(id);
+    if (!saved) return;
+    chatRef.current = { id: saved.id, createdAt: saved.createdAt };
+    setTitle(saved.title);
+    setMessages(saved.messages);
+  }, [id]);
+
+  // Every change to the conversation or its name is saved on this device.
+  useEffect(() => {
+    const chat = chatRef.current;
+    if (!chat || messages.length === 0) return;
+    saveChat({ ...chat, title: title.trim() || "Chat", messages });
+  }, [messages, title]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Chat history is stored in the browser's localStorage through `src/lib/chat-store.ts` only (the owner asked for on-device history, no accounts); pages never touch localStorage directly.
+- The chat talks to Gemini with the owner's own key (`GOOGLE_API_KEY`) from `src/lib/gemini.server.ts`, not the Lovable AI gateway (the owner chose their own key).

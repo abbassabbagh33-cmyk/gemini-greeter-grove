@@ -1,11 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowUp, X } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { z } from "zod";
 
+import { PageHeader, pageTitleClass } from "@/components/PageHeader";
 import { getChat, saveChat } from "@/lib/chat-store";
 import { sendChat } from "@/lib/chat.functions";
 
@@ -97,23 +98,15 @@ function ChatPage() {
 
   return (
     <main className="page-in flex h-dvh flex-col bg-background">
-      <header className="flex h-16 shrink-0 items-center gap-4 px-6">
+      <PageHeader closeLabel="Close chat">
         <input
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           onBlur={() => setTitle((current) => current.trim() || "Chat")}
           aria-label="Chat name"
-          className="min-w-0 flex-1 rounded-md bg-transparent px-2 py-1 text-2xl font-medium text-foreground outline-hidden hover:bg-accent focus:bg-accent"
+          className={`${pageTitleClass} min-w-0 rounded-md bg-transparent px-2 py-1 outline-hidden hover:bg-accent focus:bg-accent`}
         />
-        <Link
-          to="/"
-          aria-label="Close chat"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent"
-        >
-          <X aria-hidden className="size-6" />
-        </Link>
-      </header>
-      <hr className="shrink-0 border-border" />
+      </PageHeader>
 
       <section aria-label="Conversation" className="flex-1 overflow-y-auto px-6 py-8">
         <div className="mx-auto flex max-w-3xl flex-col gap-5">
@@ -142,8 +135,11 @@ function ChatPage() {
           )}
 
           {ask.isPending ? (
-            <p role="status" className="self-start px-2 text-lg text-muted-foreground">
-              Gemini is thinking…
+            <p
+              role="status"
+              className="self-start rounded-3xl rounded-bl-md bg-secondary px-5 py-3 text-left text-lg text-muted-foreground"
+            >
+              Empty Canvas is thinking…
             </p>
           ) : null}
 

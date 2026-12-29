@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Download, MessageSquare, Pencil, Trash2, X } from "lucide-react";
+import { Download, MessageSquare, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import {
@@ -12,6 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { PageHeader, pageTitleClass } from "@/components/PageHeader";
 import {
   chatFileName,
   chatToMarkdown,
@@ -56,17 +57,9 @@ function HistoryPage() {
 
   return (
     <main className="page-in flex min-h-dvh flex-col bg-background">
-      <header className="flex h-16 items-center justify-between px-6">
-        <h1 className="text-2xl font-medium text-foreground">History</h1>
-        <Link
-          to="/"
-          aria-label="Back to home"
-          className="flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent"
-        >
-          <X aria-hidden className="size-6" />
-        </Link>
-      </header>
-      <hr className="border-border" />
+      <PageHeader closeLabel="Back to home">
+        <h1 className={pageTitleClass}>History</h1>
+      </PageHeader>
 
       {chats && chats.length === 0 ? (
         <p className="flex flex-1 items-center justify-center px-6 text-center text-lg text-muted-foreground">

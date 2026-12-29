@@ -33,3 +33,4 @@ use the editor.
 
 - Chat history is stored in the browser's localStorage through `src/lib/chat-store.ts` only (the owner asked for on-device history, no accounts); pages never touch localStorage directly.
 - The chat talks to Gemini with the owner's own key (`GOOGLE_API_KEY`) from `src/lib/gemini.server.ts`, not the Lovable AI gateway (the owner chose their own key).
+- Chat models are the `MODELS` list in `src/lib/gemini.server.ts`, fastest first with thinking at its lowest level and a per-model timeout (the owner wants near-instant replies; a model Google retires or stalls falls through to the next).

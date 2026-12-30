@@ -15,12 +15,12 @@ export const Route = createFileRoute("/")({
       { title: "Empty Canvas" },
       {
         name: "description",
-        content: "Empty Canvas is a calm, minimal space to ask Gemini anything.",
+        content: "Empty Canvas is a calm, minimal space to ask anything.",
       },
       { property: "og:title", content: "Empty Canvas" },
       {
         property: "og:description",
-        content: "Empty Canvas is a calm, minimal space to ask Gemini anything.",
+        content: "Empty Canvas is a calm, minimal space to ask anything.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

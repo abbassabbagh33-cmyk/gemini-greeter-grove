@@ -107,8 +107,8 @@
   --input: oklch(0.929 0.013 255.508);
   --ring: oklch(0.6 0.17 255);
   --canvas: oklch(0.975 0.012 250);
-  --band: oklch(0 0 0);
-  --band-foreground: oklch(1 0 0);
+  --band: oklch(1 0 0);
+  --band-foreground: oklch(0 0 0);
   --mesh-blue: oklch(0.62 0.22 258);
   --mesh-cyan: oklch(0.82 0.13 205);
   --mesh-indigo: oklch(0.5 0.22 275);
@@ -158,8 +158,8 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.551 0.027 264.364);
   --canvas: oklch(0.17 0.04 264);
-  --band: oklch(0 0 0);
-  --band-foreground: oklch(1 0 0);
+  --band: oklch(1 0 0);
+  --band-foreground: oklch(0 0 0);
   --mesh-blue: oklch(0.62 0.22 258);
   --mesh-cyan: oklch(0.82 0.13 205);
   --mesh-indigo: oklch(0.5 0.22 275);

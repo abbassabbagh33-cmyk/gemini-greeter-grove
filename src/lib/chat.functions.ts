@@ -8,7 +8,17 @@ const inputSchema = z.object({
     .array(
       z.object({
         role: z.enum(["user", "model"]),
-        text: z.string().min(1).max(20000),
+        text: z.string().max(20000),
+        files: z
+          .array(
+            z.object({
+              name: z.string().max(300),
+              mimeType: z.string().max(100),
+              data: z.string().min(1).max(6_000_000),
+            }),
+          )
+          .max(3)
+          .optional(),
       }),
     )
     .min(1)

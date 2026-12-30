@@ -53,7 +53,25 @@ describe("saved chats", () => {
     const text = chatToMarkdown(saved);
     expect(text).toContain("# Trip ideas");
     expect(text).toContain("## You\n\nWhere should I go?");
-    expect(text).toContain("## Gemini\n\nTry Lisbon.");
+    expect(text).toContain("## Empty Canvas\n\nTry Lisbon.");
     expect(chatFileName(saved)).toBe("Trip-ideas.md");
+  });
+
+  it("saves the names of attached files but not their contents", () => {
+    saveChat(
+      {
+        ...chat,
+        messages: [
+          {
+            role: "user",
+            text: "What is this?",
+            files: [{ name: "cat.png", mimeType: "image/png", data: "AAAA" }],
+          },
+        ],
+      },
+      10,
+    );
+    expect(getChat("a")?.messages[0]?.files).toEqual([{ name: "cat.png", mimeType: "image/png" }]);
+    expect(window.localStorage.getItem("empty-canvas.chats")).not.toContain("AAAA");
   });
 });
